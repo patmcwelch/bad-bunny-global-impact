@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bad Bunny: Redefining Global Success</title>
+  <meta name="description" content="Data visualization exploring how Bad Bunny achieved elite global success while singing exclusively in Spanish">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Data Visualization</p>
+      <h1 class="hero-title">
+        <span class="gradient-text">Bad Bunny</span>
+        <br>Redefining Global Success
+      </h1>
+      <p class="hero-subtitle">
+        How a Puerto Rican artist became the world's #1 streaming artist
+        <em>without</em> crossing over to English
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-value">85.45B</span>
+          <span class="stat-label">All-Time Streams</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">$900M+</span>
+          <span class="stat-label">Career Touring</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">4×</span>
+          <span class="stat-label">Spotify #1</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </header>
+
+  <!-- Context Section -->
+  <section class="context-section">
+    <div class="container">
+      <h2 class="section-title">The Comparison</h2>
+      <p class="section-intro">
+        To understand the magnitude of Bad Bunny's achievement, we compare him against two benchmarks:
+      </p>
+      <div class="artist-cards">
+        <div class="artist-card artist-shakira">
+          <div class="artist-avatar">S</div>
+          <h3>Shakira</h3>
+          <p class="artist-role">Crossover Benchmark</p>
+          <p class="artist-desc">
+            The gold standard for Latin-to-English crossover success.
+            Proved Spanish-speaking artists could dominate US charts—by learning English.
+          </p>
+          <div class="artist-meta">
+            <span>Colombia</span>
+            <span>Since 1991</span>
+          </div>
+        </div>
+        <div class="artist-card artist-badbunny featured">
+          <div class="artist-avatar">BB</div>
+          <h3>Bad Bunny</h3>
+          <p class="artist-role">The Subject</p>
+          <p class="artist-desc">
+            Achieved global dominance while singing exclusively in Spanish.
+            Changed the rules of what's possible.
+          </p>
+          <div class="artist-meta">
+            <span>Puerto Rico</span>
+            <span>Since 2016</span>
+          </div>
+        </div>
+        <div class="artist-card artist-drake">
+          <div class="artist-avatar">D</div>
+          <h3>Drake</h3>
+          <p class="artist-role">Elite Global Benchmark</p>
+          <p class="artist-desc">
+            The streaming era's dominant force. Most Diamond certifications ever.
+            The ceiling Bad Bunny is reaching.
+          </p>
+          <div class="artist-meta">
+            <span>Canada</span>
+            <span>Since 2006</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Streaming Section -->
+  <section class="data-section streaming-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <h2 class="section-title">Streaming Dominance</h2>
+        <p class="section-subtitle">Spotify metrics that redefine what's possible in Spanish</p>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Monthly Listeners</h3>
+          <p class="chart-desc">Current unique listeners (millions)</p>
+          <div class="chart-wrapper">
+            <canvas id="monthlyListenersChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card">
+          <h3>All-Time Streams</h3>
+          <p class="chart-desc">Total career streams (billions)</p>
+          <div class="chart-wrapper">
+            <canvas id="allTimeStreamsChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-icon">💡</div>
+        <div class="insight-content">
+          <h4>The Paradigm Shift</h4>
+          <p>
+            Bad Bunny became the #1 most-streamed artist globally in 2020, 2021, 2022, and 2025—
+            <strong>all while singing exclusively in Spanish</strong>. Before the streaming era,
+            this was considered impossible. Language was a barrier; now it's a feature.
+          </p>
+        </div>
+      </div>
+
+      <div class="wrapped-comparison">
+        <h3>Spotify Wrapped #1 Global Artist</h3>
+        <div class="wrapped-timeline">
+          <div class="wrapped-year" data-artist="drake">
+            <span class="year">2015</span>
+            <span class="artist">Drake</span>
+          </div>
+          <div class="wrapped-year" data-artist="drake">
+            <span class="year">2016</span>
+            <span class="artist">Drake</span>
+          </div>
+          <div class="wrapped-year" data-artist="other">
+            <span class="year">2017</span>
+            <span class="artist">Ed Sheeran</span>
+          </div>
+          <div class="wrapped-year" data-artist="drake">
+            <span class="year">2018</span>
+            <span class="artist">Drake</span>
+          </div>
+          <div class="wrapped-year" data-artist="other">
+            <span class="year">2019</span>
+            <span class="artist">Post Malone</span>
+          </div>
+          <div class="wrapped-year" data-artist="badbunny">
+            <span class="year">2020</span>
+            <span class="artist">Bad Bunny</span>
+          </div>
+          <div class="wrapped-year" data-artist="badbunny">
+            <span class="year">2021</span>
+            <span class="artist">Bad Bunny</span>
+          </div>
+          <div class="wrapped-year" data-artist="badbunny">
+            <span class="year">2022</span>
+            <span class="artist">Bad Bunny</span>
+          </div>
+          <div class="wrapped-year" data-artist="other">
+            <span class="year">2023</span>
+            <span class="artist">Taylor Swift</span>
+          </div>
+          <div class="wrapped-year" data-artist="other">
+            <span class="year">2024</span>
+            <span class="artist">Taylor Swift</span>
+          </div>
+          <div class="wrapped-year" data-artist="badbunny">
+            <span class="year">2025</span>
+            <span class="artist">Bad Bunny</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Touring Section -->
+  <section class="data-section touring-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <h2 class="section-title">Touring Power</h2>
+        <p class="section-subtitle">Concert revenue that proves real-world economic impact</p>
+      </div>
+
+      <div class="big-number-row">
+        <div class="big-number" data-artist="badbunny">
+          <span class="number">$900M+</span>
+          <span class="label">Bad Bunny Career</span>
+          <span class="detail">300+ shows since 2018</span>
+        </div>
+        <div class="big-number" data-artist="drake">
+          <span class="number">$779M</span>
+          <span class="label">Drake Career</span>
+          <span class="detail">513 shows since 2009</span>
+        </div>
+        <div class="big-number" data-artist="shakira">
+          <span class="number">$500M+</span>
+          <span class="label">Shakira Career</span>
+          <span class="detail">400+ shows since 1996</span>
+        </div>
+      </div>
+
+      <div class="chart-card full-width">
+        <h3>Peak Tour Performance</h3>
+        <p class="chart-desc">Highest-grossing single tour for each artist ($ millions)</p>
+        <div class="chart-wrapper tall">
+          <canvas id="peakTourChart"></canvas>
+        </div>
+      </div>
+
+      <div class="record-callout">
+        <div class="record-badge">🏆 RECORD</div>
+        <h3>2022: The Year Bad Bunny Broke Touring</h3>
+        <p>
+          Bad Bunny grossed <strong>$435 million</strong> in 2022 alone—the highest single-year
+          touring revenue <em>ever</em> by any artist. He ran two separate $100M+ tours
+          (El Último Tour del Mundo + World's Hottest Tour), a feat never before accomplished.
+        </p>
+        <div class="record-comparison">
+          <div class="record-item winner">
+            <span class="artist">Bad Bunny (2022)</span>
+            <div class="bar" style="--width: 100%"></div>
+            <span class="value">$435M</span>
+          </div>
+          <div class="record-item">
+            <span class="artist">Elton John (2022)</span>
+            <div class="bar" style="--width: 77%"></div>
+            <span class="value">$334M</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box alt">
+        <div class="insight-icon">🎤</div>
+        <div class="insight-content">
+          <h4>Shakira's Comeback Record</h4>
+          <p>
+            In January 2026, Shakira set the <strong>Guinness World Record</strong> for the
+            highest-grossing tour by a Latin artist with "Las Mujeres Ya No Lloran"
+            ($421.6M across 86 shows). This surpassed Luis Miguel's previous record of $409.5M.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIAA Section -->
+  <section class="data-section riaa-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <h2 class="section-title">Certified Success</h2>
+        <p class="section-subtitle">RIAA certifications measuring sales and streaming impact</p>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-card">
+          <h3>Diamond Certifications</h3>
+          <p class="chart-desc">10M+ units sold (singles + albums)</p>
+          <div class="chart-wrapper">
+            <canvas id="diamondChart"></canvas>
+          </div>
+          <p class="chart-note">Drake holds the all-time record with 16 Diamond certs</p>
+        </div>
+        <div class="chart-card">
+          <h3>Total Certified Units</h3>
+          <p class="chart-desc">All RIAA-certified units (millions)</p>
+          <div class="chart-wrapper">
+            <canvas id="certifiedUnitsChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="notable-certs">
+        <h3>Notable Certifications</h3>
+        <div class="cert-columns">
+          <div class="cert-column" data-artist="badbunny">
+            <h4>Bad Bunny</h4>
+            <ul>
+              <li><strong>I Like It</strong> (w/ Cardi B) — Diamond</li>
+              <li><strong>Mía</strong> (ft. Drake) — 5× Diamond Latin</li>
+              <li><strong>X 100pre</strong> — Diamond Latin (Album)</li>
+              <li><strong>Un Verano Sin Ti</strong> — 4× Platinum (Album)</li>
+            </ul>
+          </div>
+          <div class="cert-column" data-artist="shakira">
+            <h4>Shakira</h4>
+            <ul>
+              <li><strong>Te Felicito</strong> — 24× Platinum Latin</li>
+              <li><strong>Chantaje</strong> — 16× Platinum Latin</li>
+              <li><strong>Hips Don't Lie</strong> — 4× Platinum</li>
+              <li><strong>Oral Fixation Vol. 2</strong> — Platinum (Album)</li>
+            </ul>
+          </div>
+          <div class="cert-column" data-artist="drake">
+            <h4>Drake</h4>
+            <ul>
+              <li><strong>God's Plan</strong> — Diamond (15M)</li>
+              <li><strong>One Dance</strong> — Diamond (15M)</li>
+              <li><strong>Hotline Bling</strong> — Diamond (12M)</li>
+              <li><strong>Take Care</strong> — Diamond (Album)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-icon">📊</div>
+        <div class="insight-content">
+          <h4>Understanding the Gap</h4>
+          <p>
+            Drake's 227M certified units vs Bad Bunny's 45M reflects career length (2006 vs 2016)
+            and the US-centric nature of RIAA. Bad Bunny's Latin certifications (different thresholds)
+            and global streaming success tell a more complete story of his impact.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="data-section timeline-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <h2 class="section-title">The Rise</h2>
+        <p class="section-subtitle">Key milestones in Bad Bunny's ascent</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item" data-year="2016">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2016</span>
+            <h4>The Beginning</h4>
+            <p>Releases "Diles" on SoundCloud. Works as a bagger at a supermarket while pursuing music.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-year="2018">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2018</span>
+            <h4>Breakthrough</h4>
+            <p>"I Like It" with Cardi B hits #1 on Billboard Hot 100. First Latin trap song to top the chart.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-year="2020">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2020</span>
+            <h4>Global #1</h4>
+            <p>Becomes Spotify's most-streamed artist globally—first Spanish-language artist ever.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-year="2022">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2022</span>
+            <h4>Record Year</h4>
+            <p>"Un Verano Sin Ti" becomes most-streamed album ever. $435M touring—all-time record.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-year="2025">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2025</span>
+            <h4>Fourth Crown</h4>
+            <p>Named Spotify's #1 global artist for the 4th time. Surpasses 100B career streams.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-year="2026">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2026</span>
+            <h4>Super Bowl</h4>
+            <p>First Latin artist to headline the Super Bowl halftime show. Streams surge 470%.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conclusion -->
+  <section class="conclusion-section">
+    <div class="container">
+      <div class="conclusion-content">
+        <h2>The New Paradigm</h2>
+        <blockquote>
+          "You don't have to cross over to English to achieve global success.
+          The world is ready to meet you where you are."
+        </blockquote>
+        <div class="key-takeaways">
+          <div class="takeaway">
+            <span class="takeaway-icon">🌎</span>
+            <p>Spanish is now a global music language, not a niche market</p>
+          </div>
+          <div class="takeaway">
+            <span class="takeaway-icon">📱</span>
+            <p>Streaming democratized access—language barriers dissolved</p>
+          </div>
+          <div class="takeaway">
+            <span class="takeaway-icon">💰</span>
+            <p>Latino purchasing power is reshaping the music industry</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-sources">
+          <h4>Data Sources</h4>
+          <ul>
+            <li><a href="https://newsroom.spotify.com/" target="_blank">Spotify Newsroom</a></li>
+            <li><a href="https://www.riaa.com/gold-platinum/" target="_blank">RIAA Gold & Platinum</a></li>
+            <li><a href="https://www.billboard.com/charts/current-boxscore/" target="_blank">Billboard Boxscore</a></li>
+            <li><a href="https://touringdata.org/" target="_blank">Touring Data</a></li>
+            <li><a href="https://kworb.net/spotify/" target="_blank">Kworb Spotify Charts</a></li>
+          </ul>
+        </div>
+        <div class="footer-meta">
+          <p>Built with data. Last updated: February 2026.</p>
+          <p class="footer-credit">
+            Created with <a href="https://claude.ai" target="_blank">Claude</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="src/charts.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+{
+  "metadata": {
+    "title": "Bad Bunny Global Impact: Artist Comparison Data",
+    "description": "Comparative metrics for Bad Bunny, Shakira, and Drake",
+    "lastUpdated": "2026-02-10",
+    "sources": {
+      "spotify": ["Wikipedia Most-Streamed Artists", "Spotify Newsroom Wrapped 2025", "kworb.net"],
+      "touring": ["Billboard Boxscore", "Pollstar", "touringdata.org", "Guinness World Records"],
+      "riaa": ["RIAA Gold & Platinum Database", "Billboard", "Wikipedia Discographies"]
+    }
+  },
+  "artists": {
+    "badBunny": {
+      "name": "Bad Bunny",
+      "fullName": "Benito Antonio Martínez Ocasio",
+      "origin": "Vega Baja, Puerto Rico",
+      "language": "Spanish",
+      "careerStart": 2016,
+      "genre": "Reggaeton, Latin Trap, Urbano",
+      "color": "#FFD700",
+      "accentColor": "#FFA500"
+    },
+    "shakira": {
+      "name": "Shakira",
+      "fullName": "Shakira Isabel Mebarak Ripoll",
+      "origin": "Barranquilla, Colombia",
+      "language": "Spanish/English",
+      "careerStart": 1991,
+      "genre": "Latin Pop, Pop Rock, Reggaeton",
+      "color": "#FF1493",
+      "accentColor": "#FF69B4"
+    },
+    "drake": {
+      "name": "Drake",
+      "fullName": "Aubrey Drake Graham",
+      "origin": "Toronto, Canada",
+      "language": "English",
+      "careerStart": 2006,
+      "genre": "Hip Hop, R&B, Pop Rap",
+      "color": "#8B5CF6",
+      "accentColor": "#A78BFA"
+    }
+  },
+  "spotify": {
+    "monthlyListeners": {
+      "unit": "millions",
+      "asOf": "2026-02",
+      "badBunny": 92.9,
+      "shakira": 61.5,
+      "drake": 79.8
+    },
+    "allTimeStreams": {
+      "unit": "billions",
+      "asOf": "2025-12",
+      "badBunny": 85.45,
+      "shakira": 32.0,
+      "drake": 84.45
+    },
+    "globalRank": {
+      "asOf": "2025-12",
+      "badBunny": 1,
+      "shakira": 15,
+      "drake": 3
+    },
+    "wrappedTopArtist": {
+      "description": "Times named Spotify's #1 Global Artist (Wrapped)",
+      "badBunny": 4,
+      "shakira": 0,
+      "drake": 3
+    },
+    "yearlyStreams2025": {
+      "unit": "billions",
+      "badBunny": 19.8,
+      "shakira": 5.2,
+      "drake": 12.1
+    }
+  },
+  "touring": {
+    "careerGross": {
+      "unit": "millions USD",
+      "asOf": "2026-02",
+      "badBunny": 900,
+      "shakira": 500,
+      "drake": 779
+    },
+    "careerShows": {
+      "badBunny": 300,
+      "shakira": 400,
+      "drake": 513
+    },
+    "careerTicketsSold": {
+      "unit": "millions",
+      "badBunny": 5.7,
+      "shakira": 5.0,
+      "drake": 6.2
+    },
+    "peakSingleTour": {
+      "badBunny": {
+        "name": "World's Hottest Tour",
+        "year": 2022,
+        "gross": 314.4,
+        "shows": 43,
+        "tickets": 1854457
+      },
+      "shakira": {
+        "name": "Las Mujeres Ya No Lloran",
+        "year": "2025-26",
+        "gross": 421.6,
+        "shows": 86,
+        "tickets": 3300000,
+        "note": "Guinness World Record - Highest Grossing Latin Tour"
+      },
+      "drake": {
+        "name": "It's All A Blur",
+        "year": "2023-24",
+        "gross": 320.5,
+        "shows": 80,
+        "tickets": 1300000
+      }
+    },
+    "toursTimeline": [
+      { "artist": "badBunny", "tour": "El Último Tour Del Mundo", "year": 2022, "gross": 116.8 },
+      { "artist": "badBunny", "tour": "World's Hottest Tour", "year": 2022, "gross": 314.4 },
+      { "artist": "badBunny", "tour": "Most Wanted Tour", "year": 2024, "gross": 211.4 },
+      { "artist": "badBunny", "tour": "Debí Tirar Más Fotos", "year": 2025, "gross": 150 },
+      { "artist": "shakira", "tour": "El Dorado World Tour", "year": 2018, "gross": 76 },
+      { "artist": "shakira", "tour": "Las Mujeres Ya No Lloran", "year": 2025, "gross": 421.6 },
+      { "artist": "drake", "tour": "Summer Sixteen", "year": 2016, "gross": 84.3 },
+      { "artist": "drake", "tour": "Aubrey & The Three Migos", "year": 2018, "gross": 103.1 },
+      { "artist": "drake", "tour": "It's All A Blur", "year": 2023, "gross": 320.5 }
+    ],
+    "recordYear2022": {
+      "description": "Bad Bunny's 2022 was the highest-grossing touring year ever by a single artist",
+      "badBunny2022Total": 435,
+      "previousRecord": {
+        "artist": "Elton John",
+        "year": 2022,
+        "gross": 334
+      }
+    }
+  },
+  "riaa": {
+    "diamondCertifications": {
+      "description": "10M+ units sold (Diamond = 10 million)",
+      "badBunny": 2,
+      "shakira": 0,
+      "drake": 16
+    },
+    "totalCertifiedUnits": {
+      "unit": "millions",
+      "description": "Total RIAA-certified units (singles + albums)",
+      "badBunny": 45,
+      "shakira": 25,
+      "drake": 227
+    },
+    "notableCertifications": {
+      "badBunny": [
+        { "title": "I Like It (with Cardi B)", "level": "Diamond", "units": 10 },
+        { "title": "Mía (feat. Drake)", "level": "5x Diamond Latin", "units": 8.5 },
+        { "title": "X 100pre", "level": "Diamond Latin", "type": "album" },
+        { "title": "Un Verano Sin Ti", "level": "4x Platinum", "type": "album" }
+      ],
+      "shakira": [
+        { "title": "Hips Don't Lie", "level": "4x Platinum", "units": 4 },
+        { "title": "Te Felicito", "level": "24x Platinum Latin", "units": 5 },
+        { "title": "Chantaje", "level": "16x Platinum Latin", "units": 3.2 },
+        { "title": "Oral Fixation Vol. 2", "level": "Platinum", "type": "album" }
+      ],
+      "drake": [
+        { "title": "God's Plan", "level": "Diamond", "units": 15 },
+        { "title": "One Dance", "level": "Diamond", "units": 15 },
+        { "title": "Hotline Bling", "level": "Diamond", "units": 12 },
+        { "title": "Take Care", "level": "Diamond", "type": "album", "units": 10 }
+      ]
+    }
+  },
+  "milestones": {
+    "badBunny": [
+      { "year": 2018, "event": "Breakthrough with 'Soy Peor' and collabs" },
+      { "year": 2020, "event": "First Spotify #1 Global Artist" },
+      { "year": 2022, "event": "$435M touring year - all-time record" },
+      { "year": 2023, "event": "Most-streamed album ever (Un Verano Sin Ti)" },
+      { "year": 2025, "event": "4th Spotify Wrapped crown, 100B+ streams" },
+      { "year": 2026, "event": "Super Bowl halftime show - 470% stream surge" }
+    ],
+    "shakira": [
+      { "year": 2001, "event": "English crossover with 'Whenever, Wherever'" },
+      { "year": 2006, "event": "'Hips Don't Lie' - global #1" },
+      { "year": 2010, "event": "World Cup anthem 'Waka Waka'" },
+      { "year": 2023, "event": "'BZRP Session #53' viral comeback" },
+      { "year": 2026, "event": "Guinness Record - Highest Latin Tour" }
+    ],
+    "drake": [
+      { "year": 2009, "event": "'Best I Ever Had' debut" },
+      { "year": 2016, "event": "'One Dance' - global streaming dominance" },
+      { "year": 2018, "event": "Scorpion - streaming records" },
+      { "year": 2025, "event": "10 Diamond certifications - RIAA record" },
+      { "year": 2025, "event": "$779M career touring - hip-hop record" }
+    ]
+  },
+  "narrative": {
+    "thesis": "Bad Bunny represents a paradigm shift: achieving elite global success without language crossover",
+    "keyInsights": [
+      "First Spanish-only artist to become #1 globally on Spotify",
+      "Outsold the entire US touring industry combined in certain months of 2022",
+      "Proves Spanish is no longer a barrier to mainstream global success",
+      "Streaming era democratized access - language became less of a barrier",
+      "Represents the growing purchasing power of Latino audiences worldwide"
+    ]
+  }
+}
