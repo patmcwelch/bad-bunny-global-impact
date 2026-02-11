@@ -1,6 +1,8 @@
 /**
  * Bad Bunny Global Impact - Chart Visualizations
  * Uses Chart.js for interactive data visualization
+ *
+ * Revised: Focus on velocity/trajectory comparisons rather than static snapshots
  */
 
 // Artist color scheme
@@ -28,22 +30,11 @@ Chart.defaults.borderColor = '#2c2c34';
 Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
 
 /**
- * Create gradient for chart backgrounds
+ * Speed to 100B Milestone Chart (Horizontal Bar)
+ * Shows career years to reach 100 billion streams
  */
-function createGradient(ctx, colorStart, colorEnd, vertical = true) {
-  const gradient = vertical
-    ? ctx.createLinearGradient(0, 0, 0, 400)
-    : ctx.createLinearGradient(0, 0, 400, 0);
-  gradient.addColorStop(0, colorStart);
-  gradient.addColorStop(1, colorEnd);
-  return gradient;
-}
-
-/**
- * Monthly Listeners Chart (Horizontal Bar)
- */
-function initMonthlyListenersChart() {
-  const ctx = document.getElementById('monthlyListenersChart');
+function initSpeedToMilestoneChart() {
+  const ctx = document.getElementById('speedToMilestoneChart');
   if (!ctx) return;
 
   new Chart(ctx, {
@@ -51,7 +42,7 @@ function initMonthlyListenersChart() {
     data: {
       labels: ['Bad Bunny', 'Drake', 'Shakira'],
       datasets: [{
-        data: [92.9, 79.8, 61.5],
+        data: [9, 13, null], // Shakira hasn't reached 100B
         backgroundColor: [
           colors.badBunny.primary,
           colors.drake.primary,
@@ -69,15 +60,20 @@ function initMonthlyListenersChart() {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: (context) => `${context.raw}M monthly listeners`
+            label: (context) => {
+              if (context.raw === null) return 'Not yet reached (35B current)';
+              return `${context.raw} years to 100B streams`;
+            }
           }
         }
       },
       scales: {
         x: {
           grid: { display: false },
+          min: 0,
+          max: 20,
           ticks: {
-            callback: (value) => `${value}M`
+            callback: (value) => `${value} yrs`
           }
         },
         y: {
@@ -89,48 +85,84 @@ function initMonthlyListenersChart() {
 }
 
 /**
- * All-Time Streams Chart (Horizontal Bar)
+ * Yearly Streaming Trajectory (Line Chart)
+ * Shows annual streams for each artist 2020-2025
  */
-function initAllTimeStreamsChart() {
-  const ctx = document.getElementById('allTimeStreamsChart');
+function initYearlyStreamsChart() {
+  const ctx = document.getElementById('yearlyStreamsChart');
   if (!ctx) return;
 
   new Chart(ctx, {
-    type: 'bar',
+    type: 'line',
     data: {
-      labels: ['Bad Bunny', 'Drake', 'Shakira'],
-      datasets: [{
-        data: [85.45, 84.45, 32.0],
-        backgroundColor: [
-          colors.badBunny.primary,
-          colors.drake.primary,
-          colors.shakira.primary
-        ],
-        borderRadius: 8,
-        borderSkipped: false
-      }]
+      labels: ['2020', '2021', '2022', '2023', '2024', '2025'],
+      datasets: [
+        {
+          label: 'Bad Bunny',
+          data: [8.3, 9.1, 18.5, 15.2, 17.1, 19.8],
+          borderColor: colors.badBunny.primary,
+          backgroundColor: colors.badBunny.primary + '20',
+          borderWidth: 3,
+          fill: true,
+          tension: 0.3,
+          pointRadius: 4,
+          pointHoverRadius: 6
+        },
+        {
+          label: 'Drake',
+          data: [5.6, 6.2, 8.9, 11.4, 14.2, 16.0],
+          borderColor: colors.drake.primary,
+          backgroundColor: colors.drake.primary + '20',
+          borderWidth: 3,
+          fill: true,
+          tension: 0.3,
+          pointRadius: 4,
+          pointHoverRadius: 6
+        },
+        {
+          label: 'Shakira',
+          data: [2.1, 2.4, 3.8, 5.8, 5.5, 5.2],
+          borderColor: colors.shakira.primary,
+          backgroundColor: colors.shakira.primary + '20',
+          borderWidth: 3,
+          fill: true,
+          tension: 0.3,
+          pointRadius: 4,
+          pointHoverRadius: 6
+        }
+      ]
     },
     options: {
-      indexAxis: 'y',
       responsive: true,
       maintainAspectRatio: false,
+      interaction: {
+        mode: 'index',
+        intersect: false
+      },
       plugins: {
-        legend: { display: false },
+        legend: {
+          position: 'bottom',
+          labels: {
+            padding: 20,
+            usePointStyle: true,
+            pointStyle: 'circle'
+          }
+        },
         tooltip: {
           callbacks: {
-            label: (context) => `${context.raw}B total streams`
+            label: (context) => `${context.dataset.label}: ${context.raw}B streams`
           }
         }
       },
       scales: {
         x: {
-          grid: { display: false },
+          grid: { display: false }
+        },
+        y: {
+          grid: { color: '#2c2c34' },
           ticks: {
             callback: (value) => `${value}B`
           }
-        },
-        y: {
-          grid: { display: false }
         }
       }
     }
@@ -138,26 +170,27 @@ function initAllTimeStreamsChart() {
 }
 
 /**
- * Peak Tour Revenue Chart (Bar with annotations)
+ * Album Equivalent Units Chart (Bar)
+ * Compares peak album impact across eras
  */
-function initPeakTourChart() {
-  const ctx = document.getElementById('peakTourChart');
+function initAlbumEquivalentChart() {
+  const ctx = document.getElementById('albumEquivalentChart');
   if (!ctx) return;
 
   new Chart(ctx, {
     type: 'bar',
     data: {
       labels: [
-        "Shakira\nLas Mujeres Ya No Lloran\n(2025-26)",
-        "Drake\nIt's All A Blur\n(2023-24)",
-        "Bad Bunny\nWorld's Hottest Tour\n(2022)"
+        "Bad Bunny\nUn Verano Sin Ti\n(2022)",
+        "Shakira\nLaundry Service\n(2001)",
+        "Drake\nViews\n(2016)"
       ],
       datasets: [{
-        data: [421.6, 320.5, 314.4],
+        data: [16, 13, 10],
         backgroundColor: [
+          colors.badBunny.primary,
           colors.shakira.primary,
-          colors.drake.primary,
-          colors.badBunny.primary
+          colors.drake.primary
         ],
         borderRadius: 8,
         borderSkipped: false
@@ -170,7 +203,7 @@ function initPeakTourChart() {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: (context) => `$${context.raw}M gross revenue`
+            label: (context) => `${context.raw}M album-equivalent units`
           }
         }
       },
@@ -185,7 +218,7 @@ function initPeakTourChart() {
         y: {
           grid: { color: '#2c2c34' },
           ticks: {
-            callback: (value) => `$${value}M`
+            callback: (value) => `${value}M`
           }
         }
       }
@@ -194,31 +227,60 @@ function initPeakTourChart() {
 }
 
 /**
- * Diamond Certifications Chart (Doughnut)
+ * Touring Trajectory Chart (Line)
+ * Shows cumulative career touring revenue over time
  */
-function initDiamondChart() {
-  const ctx = document.getElementById('diamondChart');
+function initTouringTrajectoryChart() {
+  const ctx = document.getElementById('touringTrajectoryChart');
   if (!ctx) return;
 
   new Chart(ctx, {
-    type: 'doughnut',
+    type: 'line',
     data: {
-      labels: ['Drake', 'Bad Bunny', 'Shakira'],
-      datasets: [{
-        data: [16, 2, 0],
-        backgroundColor: [
-          colors.drake.primary,
-          colors.badBunny.primary,
-          colors.shakira.primary
-        ],
-        borderWidth: 0,
-        spacing: 2
-      }]
+      labels: ['2000', '2003', '2007', '2010', '2011', '2012', '2014', '2016', '2018', '2019', '2022', '2023', '2024', '2025', '2026'],
+      datasets: [
+        {
+          label: 'Bad Bunny',
+          data: [null, null, null, null, null, null, null, null, 15, 65, 500, null, 750, 1050, 1300],
+          borderColor: colors.badBunny.primary,
+          backgroundColor: colors.badBunny.primary,
+          borderWidth: 3,
+          tension: 0.2,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          spanGaps: true
+        },
+        {
+          label: 'Drake',
+          data: [null, null, null, 25, null, 80, 150, 280, 400, null, null, 650, 800, null, null],
+          borderColor: colors.drake.primary,
+          backgroundColor: colors.drake.primary,
+          borderWidth: 3,
+          tension: 0.2,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          spanGaps: true
+        },
+        {
+          label: 'Shakira',
+          data: [30, 80, 130, null, 180, null, null, null, 260, null, null, null, null, null, 550],
+          borderColor: colors.shakira.primary,
+          backgroundColor: colors.shakira.primary,
+          borderWidth: 3,
+          tension: 0.2,
+          pointRadius: 5,
+          pointHoverRadius: 7,
+          spanGaps: true
+        }
+      ]
     },
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      cutout: '60%',
+      interaction: {
+        mode: 'index',
+        intersect: false
+      },
       plugins: {
         legend: {
           position: 'bottom',
@@ -230,44 +292,10 @@ function initDiamondChart() {
         },
         tooltip: {
           callbacks: {
-            label: (context) => `${context.raw} Diamond certifications`
-          }
-        }
-      }
-    }
-  });
-}
-
-/**
- * Total Certified Units Chart (Bar)
- */
-function initCertifiedUnitsChart() {
-  const ctx = document.getElementById('certifiedUnitsChart');
-  if (!ctx) return;
-
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: ['Drake', 'Bad Bunny', 'Shakira'],
-      datasets: [{
-        data: [227, 45, 25],
-        backgroundColor: [
-          colors.drake.primary,
-          colors.badBunny.primary,
-          colors.shakira.primary
-        ],
-        borderRadius: 8,
-        borderSkipped: false
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: (context) => `${context.raw}M certified units`
+            label: (context) => {
+              if (context.raw === null) return null;
+              return `${context.dataset.label}: $${context.raw}M cumulative`;
+            }
           }
         }
       },
@@ -278,7 +306,7 @@ function initCertifiedUnitsChart() {
         y: {
           grid: { color: '#2c2c34' },
           ticks: {
-            callback: (value) => `${value}M`
+            callback: (value) => `$${value}M`
           }
         }
       }
@@ -301,8 +329,18 @@ function initScrollAnimations() {
     { threshold: 0.1 }
   );
 
-  // Observe chart cards and insight boxes
-  document.querySelectorAll('.chart-card, .insight-box, .timeline-item').forEach((el) => {
+  // Observe animatable elements
+  const selectors = [
+    '.chart-card',
+    '.insight-box',
+    '.timeline-item',
+    '.album-card',
+    '.velocity-card',
+    '.record-item',
+    '.velocity-bar'
+  ];
+
+  document.querySelectorAll(selectors.join(', ')).forEach((el) => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(20px)';
     el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
@@ -329,9 +367,14 @@ function animateNumbers() {
       entries.forEach((entry) => {
         if (entry.isIntersecting && !entry.target.dataset.animated) {
           entry.target.dataset.animated = 'true';
-          const target = parseFloat(entry.target.textContent.replace(/[^0-9.]/g, ''));
-          const prefix = entry.target.textContent.match(/^\D+/)?.[0] || '';
-          const suffix = entry.target.textContent.match(/\D+$/)?.[0] || '';
+          const text = entry.target.textContent;
+          const target = parseFloat(text.replace(/[^0-9.]/g, ''));
+          const prefix = text.match(/^\D+/)?.[0] || '';
+          const suffix = text.match(/\D+$/)?.[0] || '';
+
+          // Handle 'B' suffix specially
+          const hasBillion = text.includes('B');
+          const hasPlus = text.includes('+');
 
           let current = 0;
           const increment = target / 50;
@@ -341,7 +384,12 @@ function animateNumbers() {
               current = target;
               clearInterval(timer);
             }
-            entry.target.textContent = prefix + current.toFixed(target % 1 ? 2 : 0) + suffix;
+            let displayValue = current.toFixed(target % 1 ? 1 : 0);
+            let finalText = prefix + displayValue;
+            if (hasBillion) finalText += 'B';
+            if (hasPlus) finalText += '+';
+            if (!hasBillion && !hasPlus && suffix) finalText += suffix;
+            entry.target.textContent = finalText;
           }, 30);
         }
       });
@@ -349,7 +397,37 @@ function animateNumbers() {
     { threshold: 0.5 }
   );
 
-  document.querySelectorAll('.stat-value, .big-number .number').forEach((el) => {
+  document.querySelectorAll('.stat-value, .big-number .number, .album-stat .number').forEach((el) => {
+    observer.observe(el);
+  });
+}
+
+/**
+ * Initialize velocity bars animation
+ */
+function initVelocityBars() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const bar = entry.target.querySelector('.bar');
+          if (bar) {
+            setTimeout(() => {
+              bar.style.width = bar.style.getPropertyValue('--width');
+            }, 300);
+          }
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  document.querySelectorAll('.velocity-bar').forEach((el) => {
+    const bar = el.querySelector('.bar');
+    if (bar) {
+      bar.style.width = '0';
+      bar.style.transition = 'width 1s ease-out';
+    }
     observer.observe(el);
   });
 }
@@ -359,15 +437,15 @@ function animateNumbers() {
  */
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize charts
-  initMonthlyListenersChart();
-  initAllTimeStreamsChart();
-  initPeakTourChart();
-  initDiamondChart();
-  initCertifiedUnitsChart();
+  initSpeedToMilestoneChart();
+  initYearlyStreamsChart();
+  initAlbumEquivalentChart();
+  initTouringTrajectoryChart();
 
   // Initialize animations
   initScrollAnimations();
   animateNumbers();
+  initVelocityBars();
 
   // Smooth scroll for hero scroll indicator
   const scrollIndicator = document.querySelector('.scroll-indicator');

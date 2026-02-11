@@ -937,3 +937,331 @@ blockquote {
     height: 14px;
   }
 }
+
+/* --------------------------------------------------------------------------
+   NEW: Methodology Note (for Album Equivalent Units)
+   -------------------------------------------------------------------------- */
+.methodology-note {
+  background: var(--color-bg-card);
+  border-left: 3px solid var(--color-accent);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-2xl);
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.methodology-note strong {
+  color: var(--color-text);
+}
+
+/* --------------------------------------------------------------------------
+   NEW: Album Comparison Cards
+   -------------------------------------------------------------------------- */
+.album-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-2xl) 0;
+}
+
+.album-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+.album-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.album-card[data-artist="badbunny"]::before { background: var(--color-badbunny); }
+.album-card[data-artist="shakira"]::before { background: var(--color-shakira); }
+.album-card[data-artist="drake"]::before { background: var(--color-drake); }
+
+.album-year {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-sm);
+  background: var(--color-bg-elevated);
+}
+
+.album-card[data-artist="badbunny"] .album-year { color: var(--color-badbunny); }
+.album-card[data-artist="shakira"] .album-year { color: var(--color-shakira); }
+.album-card[data-artist="drake"] .album-year { color: var(--color-drake); }
+
+.album-card h4 {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-xs);
+}
+
+.album-artist {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.album-stat {
+  text-align: center;
+  padding: var(--space-lg);
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+}
+
+.album-stat .number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.album-card[data-artist="badbunny"] .album-stat .number { color: var(--color-badbunny); }
+.album-card[data-artist="shakira"] .album-stat .number { color: var(--color-shakira); }
+.album-card[data-artist="drake"] .album-stat .number { color: var(--color-drake); }
+
+.album-stat .label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.album-note {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   NEW: Velocity Callout (Years to $1B)
+   -------------------------------------------------------------------------- */
+.velocity-callout {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  margin: var(--space-2xl) 0;
+}
+
+.velocity-metric {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.velocity-header {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.velocity-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.velocity-bar {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.velocity-bar .artist-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.velocity-bar .bar-container {
+  height: 32px;
+  background: var(--color-bg-elevated);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.velocity-bar .bar {
+  height: 100%;
+  border-radius: var(--radius-md);
+  width: 0;
+}
+
+.velocity-bar[data-artist="badbunny"] .bar {
+  background: linear-gradient(90deg, var(--color-badbunny), var(--color-badbunny-accent));
+}
+.velocity-bar[data-artist="drake"] .bar {
+  background: linear-gradient(90deg, var(--color-drake), var(--color-drake-accent));
+}
+.velocity-bar[data-artist="shakira"] .bar {
+  background: linear-gradient(90deg, var(--color-shakira), var(--color-shakira-accent));
+}
+
+.velocity-bar .years {
+  font-size: 0.8125rem;
+  min-width: 160px;
+  text-align: right;
+}
+
+.velocity-bar .status {
+  font-size: 0.6875rem;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  margin-left: var(--space-xs);
+}
+
+.velocity-bar .status.achieved {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.velocity-bar .status.projected {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   NEW: Record Grid (multiple records)
+   -------------------------------------------------------------------------- */
+.record-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+  text-align: left;
+}
+
+.record-grid .record-item {
+  display: block;
+  background: var(--color-bg-elevated);
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+}
+
+.record-grid .record-item h4 {
+  font-size: 1rem;
+  margin-bottom: var(--space-sm);
+  color: var(--color-badbunny);
+}
+
+.record-grid .record-item p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   NEW: Velocity Comparison Section (Year 6)
+   -------------------------------------------------------------------------- */
+.velocity-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-2xl) 0;
+}
+
+.velocity-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  position: relative;
+}
+
+.velocity-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.velocity-card[data-artist="badbunny"] {
+  border-color: var(--color-badbunny);
+}
+.velocity-card[data-artist="badbunny"]::before { background: var(--color-badbunny); }
+.velocity-card[data-artist="drake"]::before { background: var(--color-drake); }
+.velocity-card[data-artist="shakira"]::before { background: var(--color-shakira); }
+
+.velocity-year {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.velocity-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-lg);
+}
+
+.velocity-card[data-artist="badbunny"] h3 { color: var(--color-badbunny); }
+.velocity-card[data-artist="drake"] h3 { color: var(--color-drake); }
+.velocity-card[data-artist="shakira"] h3 { color: var(--color-shakira); }
+
+.velocity-stats {
+  list-style: none;
+}
+
+.velocity-stats li {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9375rem;
+}
+
+.velocity-stats li:last-child {
+  border-bottom: none;
+}
+
+.velocity-stats .stat-label {
+  color: var(--color-text-muted);
+}
+
+.velocity-stats .stat-value {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.velocity-stats .stat-value.highlight {
+  color: var(--color-badbunny);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive additions for new components
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .velocity-bar {
+    grid-template-columns: 80px 1fr;
+    gap: var(--space-sm);
+  }
+
+  .velocity-bar .years {
+    grid-column: 1 / -1;
+    text-align: left;
+    margin-top: var(--space-xs);
+  }
+
+  .album-stat .number {
+    font-size: 1.5rem;
+  }
+}

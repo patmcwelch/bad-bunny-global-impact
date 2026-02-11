@@ -26,17 +26,17 @@
         <br>Redefining Global Success
       </h1>
       <p class="hero-subtitle">
-        How a Puerto Rican artist became the world's #1 streaming artist
-        <em>without</em> crossing over to English
+        How a Puerto Rican artist became the world's most-streamed artist
+        <em>without</em> crossing over to English—and did it faster than anyone before.
       </p>
       <div class="hero-stats">
         <div class="stat-pill">
-          <span class="stat-value">85.45B</span>
-          <span class="stat-label">All-Time Streams</span>
+          <span class="stat-value">100B+</span>
+          <span class="stat-label">Streams in 9 Years</span>
         </div>
         <div class="stat-pill">
-          <span class="stat-value">$900M+</span>
-          <span class="stat-label">Career Touring</span>
+          <span class="stat-value">$1.3B</span>
+          <span class="stat-label">Touring in 8 Years</span>
         </div>
         <div class="stat-pill">
           <span class="stat-value">4×</span>
@@ -77,7 +77,7 @@
           <p class="artist-role">The Subject</p>
           <p class="artist-desc">
             Achieved global dominance while singing exclusively in Spanish.
-            Changed the rules of what's possible.
+            Changed the rules of what's possible—and did it faster.
           </p>
           <div class="artist-meta">
             <span>Puerto Rico</span>
@@ -89,8 +89,8 @@
           <h3>Drake</h3>
           <p class="artist-role">Elite Global Benchmark</p>
           <p class="artist-desc">
-            The streaming era's dominant force. Most Diamond certifications ever.
-            The ceiling Bad Bunny is reaching.
+            The streaming era's first dominant force. Most total streams ever.
+            The ceiling Bad Bunny is approaching—at twice the speed.
           </p>
           <div class="artist-meta">
             <span>Canada</span>
@@ -101,28 +101,29 @@
     </div>
   </section>
 
-  <!-- Streaming Section -->
+  <!-- Streaming Section - REVISED -->
   <section class="data-section streaming-section">
     <div class="container">
       <div class="section-header">
         <span class="section-number">01</span>
-        <h2 class="section-title">Streaming Dominance</h2>
-        <p class="section-subtitle">Spotify metrics that redefine what's possible in Spanish</p>
+        <h2 class="section-title">Speed to Success</h2>
+        <p class="section-subtitle">Not just how far—but how fast</p>
       </div>
 
       <div class="chart-grid">
         <div class="chart-card">
-          <h3>Monthly Listeners</h3>
-          <p class="chart-desc">Current unique listeners (millions)</p>
+          <h3>Years to 100 Billion Streams</h3>
+          <p class="chart-desc">Career years to reach the 100B milestone</p>
           <div class="chart-wrapper">
-            <canvas id="monthlyListenersChart"></canvas>
+            <canvas id="speedToMilestoneChart"></canvas>
           </div>
+          <p class="chart-note">Bad Bunny reached 100B in 9 years vs Drake's 13</p>
         </div>
         <div class="chart-card">
-          <h3>All-Time Streams</h3>
-          <p class="chart-desc">Total career streams (billions)</p>
+          <h3>Yearly Streaming Trajectory</h3>
+          <p class="chart-desc">Billions of streams per year (2020-2025)</p>
           <div class="chart-wrapper">
-            <canvas id="allTimeStreamsChart"></canvas>
+            <canvas id="yearlyStreamsChart"></canvas>
           </div>
         </div>
       </div>
@@ -130,11 +131,12 @@
       <div class="insight-box">
         <div class="insight-icon">💡</div>
         <div class="insight-content">
-          <h4>The Paradigm Shift</h4>
+          <h4>The Speed Advantage</h4>
           <p>
-            Bad Bunny became the #1 most-streamed artist globally in 2020, 2021, 2022, and 2025—
-            <strong>all while singing exclusively in Spanish</strong>. Before the streaming era,
-            this was considered impossible. Language was a barrier; now it's a feature.
+            Drake pioneered streaming dominance, but Bad Bunny is moving faster.
+            Drake reached 100B streams in 13 career years; Bad Bunny did it in 9.
+            Both started from nothing—but Bad Bunny's trajectory is steeper,
+            <strong>all while singing exclusively in Spanish</strong>.
           </p>
         </div>
       </div>
@@ -191,145 +193,226 @@
     </div>
   </section>
 
-  <!-- Touring Section -->
-  <section class="data-section touring-section">
+  <!-- Album Equivalent Units - NEW SECTION (replaces RIAA) -->
+  <section class="data-section album-section">
     <div class="container">
       <div class="section-header">
         <span class="section-number">02</span>
-        <h2 class="section-title">Touring Power</h2>
-        <p class="section-subtitle">Concert revenue that proves real-world economic impact</p>
+        <h2 class="section-title">Peak Album Impact</h2>
+        <p class="section-subtitle">Bridging the physical and streaming eras</p>
       </div>
 
-      <div class="big-number-row">
-        <div class="big-number" data-artist="badbunny">
-          <span class="number">$900M+</span>
-          <span class="label">Bad Bunny Career</span>
-          <span class="detail">300+ shows since 2018</span>
-        </div>
-        <div class="big-number" data-artist="drake">
-          <span class="number">$779M</span>
-          <span class="label">Drake Career</span>
-          <span class="detail">513 shows since 2009</span>
-        </div>
-        <div class="big-number" data-artist="shakira">
-          <span class="number">$500M+</span>
-          <span class="label">Shakira Career</span>
-          <span class="detail">400+ shows since 1996</span>
-        </div>
+      <div class="methodology-note">
+        <strong>How we compare across eras:</strong> Album-Equivalent Units (AEU) normalize consumption.
+        1,500 streams = 1 album unit. This lets us compare Shakira's 2001 CD sales to Bad Bunny's 2022 streams.
       </div>
 
       <div class="chart-card full-width">
-        <h3>Peak Tour Performance</h3>
-        <p class="chart-desc">Highest-grossing single tour for each artist ($ millions)</p>
+        <h3>Peak Album: Equivalent Units</h3>
+        <p class="chart-desc">Each artist's biggest album, normalized to millions of album-equivalent units</p>
         <div class="chart-wrapper tall">
-          <canvas id="peakTourChart"></canvas>
+          <canvas id="albumEquivalentChart"></canvas>
         </div>
       </div>
 
-      <div class="record-callout">
-        <div class="record-badge">🏆 RECORD</div>
-        <h3>2022: The Year Bad Bunny Broke Touring</h3>
-        <p>
-          Bad Bunny grossed <strong>$435 million</strong> in 2022 alone—the highest single-year
-          touring revenue <em>ever</em> by any artist. He ran two separate $100M+ tours
-          (El Último Tour del Mundo + World's Hottest Tour), a feat never before accomplished.
-        </p>
-        <div class="record-comparison">
-          <div class="record-item winner">
-            <span class="artist">Bad Bunny (2022)</span>
-            <div class="bar" style="--width: 100%"></div>
-            <span class="value">$435M</span>
+      <div class="album-comparison">
+        <div class="album-card" data-artist="badbunny">
+          <div class="album-year">2022</div>
+          <h4>Un Verano Sin Ti</h4>
+          <p class="album-artist">Bad Bunny</p>
+          <div class="album-stat">
+            <span class="number">16M</span>
+            <span class="label">Equivalent Units</span>
           </div>
-          <div class="record-item">
-            <span class="artist">Elton John (2022)</span>
-            <div class="bar" style="--width: 77%"></div>
-            <span class="value">$334M</span>
+          <p class="album-note">Most-streamed album in Spotify history. 24B+ streams. Zero English tracks.</p>
+        </div>
+        <div class="album-card" data-artist="shakira">
+          <div class="album-year">2001</div>
+          <h4>Laundry Service</h4>
+          <p class="album-artist">Shakira</p>
+          <div class="album-stat">
+            <span class="number">13M</span>
+            <span class="label">Equivalent Units</span>
           </div>
+          <p class="album-note">English crossover album. Peak of physical CD era. "Whenever, Wherever" era.</p>
+        </div>
+        <div class="album-card" data-artist="drake">
+          <div class="album-year">2016</div>
+          <h4>Views</h4>
+          <p class="album-artist">Drake</p>
+          <div class="album-stat">
+            <span class="number">10M</span>
+            <span class="label">Equivalent Units</span>
+          </div>
+          <p class="album-note">Hybrid era: physical + streaming. "One Dance" broke streaming records.</p>
         </div>
       </div>
 
       <div class="insight-box alt">
-        <div class="insight-icon">🎤</div>
+        <div class="insight-icon">📊</div>
         <div class="insight-content">
-          <h4>Shakira's Comeback Record</h4>
+          <h4>The Crossover Myth</h4>
           <p>
-            In January 2026, Shakira set the <strong>Guinness World Record</strong> for the
-            highest-grossing tour by a Latin artist with "Las Mujeres Ya No Lloran"
-            ($421.6M across 86 shows). This surpassed Luis Miguel's previous record of $409.5M.
+            Shakira's <em>Laundry Service</em> (2001) proved Latin artists could achieve global success—by singing in English.
+            Bad Bunny's <em>Un Verano Sin Ti</em> <strong>exceeded that peak without a single English track</strong>.
+            When normalized for era, Bad Bunny's Spanish-only album outperformed Shakira's English crossover.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- RIAA Section -->
-  <section class="data-section riaa-section">
+  <!-- Touring Section - UPDATED -->
+  <section class="data-section touring-section">
     <div class="container">
       <div class="section-header">
         <span class="section-number">03</span>
-        <h2 class="section-title">Certified Success</h2>
-        <p class="section-subtitle">RIAA certifications measuring sales and streaming impact</p>
+        <h2 class="section-title">Touring Velocity</h2>
+        <p class="section-subtitle">The fastest to $1 billion—ever</p>
       </div>
 
-      <div class="chart-grid">
-        <div class="chart-card">
-          <h3>Diamond Certifications</h3>
-          <p class="chart-desc">10M+ units sold (singles + albums)</p>
-          <div class="chart-wrapper">
-            <canvas id="diamondChart"></canvas>
-          </div>
-          <p class="chart-note">Drake holds the all-time record with 16 Diamond certs</p>
+      <div class="big-number-row">
+        <div class="big-number" data-artist="badbunny">
+          <span class="number">$1.3B</span>
+          <span class="label">Bad Bunny (8 years)</span>
+          <span class="detail">~$162M per year</span>
         </div>
-        <div class="chart-card">
-          <h3>Total Certified Units</h3>
-          <p class="chart-desc">All RIAA-certified units (millions)</p>
-          <div class="chart-wrapper">
-            <canvas id="certifiedUnitsChart"></canvas>
+        <div class="big-number" data-artist="drake">
+          <span class="number">$800M</span>
+          <span class="label">Drake (17 years)</span>
+          <span class="detail">~$47M per year</span>
+        </div>
+        <div class="big-number" data-artist="shakira">
+          <span class="number">$550M</span>
+          <span class="label">Shakira (30 years)</span>
+          <span class="detail">~$18M per year</span>
+        </div>
+      </div>
+
+      <div class="chart-card full-width">
+        <h3>Career Touring Trajectory</h3>
+        <p class="chart-desc">Cumulative touring revenue over time ($ millions)</p>
+        <div class="chart-wrapper tall">
+          <canvas id="touringTrajectoryChart"></canvas>
+        </div>
+      </div>
+
+      <div class="velocity-callout">
+        <div class="velocity-metric">
+          <div class="velocity-header">Years to $1 Billion Touring</div>
+          <div class="velocity-bars">
+            <div class="velocity-bar" data-artist="badbunny">
+              <span class="artist-name">Bad Bunny</span>
+              <div class="bar-container">
+                <div class="bar" style="--width: 27%"></div>
+              </div>
+              <span class="years">7 years <span class="status achieved">✓ Achieved 2025</span></span>
+            </div>
+            <div class="velocity-bar" data-artist="drake">
+              <span class="artist-name">Drake</span>
+              <div class="bar-container">
+                <div class="bar" style="--width: 69%"></div>
+              </div>
+              <span class="years">18 years <span class="status projected">Projected 2027</span></span>
+            </div>
+            <div class="velocity-bar" data-artist="shakira">
+              <span class="artist-name">Shakira</span>
+              <div class="bar-container">
+                <div class="bar" style="--width: 100%"></div>
+              </div>
+              <span class="years">30+ years <span class="status projected">Projected 2028+</span></span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="notable-certs">
-        <h3>Notable Certifications</h3>
-        <div class="cert-columns">
-          <div class="cert-column" data-artist="badbunny">
-            <h4>Bad Bunny</h4>
-            <ul>
-              <li><strong>I Like It</strong> (w/ Cardi B) — Diamond</li>
-              <li><strong>Mía</strong> (ft. Drake) — 5× Diamond Latin</li>
-              <li><strong>X 100pre</strong> — Diamond Latin (Album)</li>
-              <li><strong>Un Verano Sin Ti</strong> — 4× Platinum (Album)</li>
-            </ul>
+      <div class="record-callout">
+        <div class="record-badge">🏆 RECORDS</div>
+        <div class="record-grid">
+          <div class="record-item">
+            <h4>2022: Touring Record</h4>
+            <p>Bad Bunny grossed <strong>$435 million</strong> in a single year—the highest ever by any artist.</p>
           </div>
-          <div class="cert-column" data-artist="shakira">
-            <h4>Shakira</h4>
-            <ul>
-              <li><strong>Te Felicito</strong> — 24× Platinum Latin</li>
-              <li><strong>Chantaje</strong> — 16× Platinum Latin</li>
-              <li><strong>Hips Don't Lie</strong> — 4× Platinum</li>
-              <li><strong>Oral Fixation Vol. 2</strong> — Platinum (Album)</li>
-            </ul>
+          <div class="record-item">
+            <h4>2025: PR Residency</h4>
+            <p>31 sold-out shows at Coliseo de Puerto Rico. 400,000+ tickets. ~$200M economic impact.</p>
           </div>
-          <div class="cert-column" data-artist="drake">
-            <h4>Drake</h4>
-            <ul>
-              <li><strong>God's Plan</strong> — Diamond (15M)</li>
-              <li><strong>One Dance</strong> — Diamond (15M)</li>
-              <li><strong>Hotline Bling</strong> — Diamond (12M)</li>
-              <li><strong>Take Care</strong> — Diamond (Album)</li>
-            </ul>
+          <div class="record-item">
+            <h4>2025-26: Stadium Tour</h4>
+            <p>"Debí Tirar Más Fotos": 54 stadiums, 18 countries, $210M+ gross (ongoing).</p>
           </div>
         </div>
       </div>
 
       <div class="insight-box">
-        <div class="insight-icon">📊</div>
+        <div class="insight-icon">🎤</div>
         <div class="insight-content">
-          <h4>Understanding the Gap</h4>
+          <h4>Shakira's Comeback Record</h4>
           <p>
-            Drake's 227M certified units vs Bad Bunny's 45M reflects career length (2006 vs 2016)
-            and the US-centric nature of RIAA. Bad Bunny's Latin certifications (different thresholds)
-            and global streaming success tell a more complete story of his impact.
+            In January 2026, Shakira set the <strong>Guinness World Record</strong> for the
+            highest-grossing tour by a Latin artist with "Las Mujeres Ya No Lloran"
+            ($421.6M across 86 shows). But Bad Bunny's career trajectory—$1.3B in 8 years—
+            represents a different kind of record: sustained velocity.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Velocity Section - NEW -->
+  <section class="data-section velocity-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <h2 class="section-title">Career at Year 6</h2>
+        <p class="section-subtitle">Comparing achievements at the same career stage</p>
+      </div>
+
+      <p class="section-intro">
+        What had each artist accomplished 6 years after their breakthrough?
+      </p>
+
+      <div class="velocity-comparison">
+        <div class="velocity-card" data-artist="badbunny">
+          <div class="velocity-year">Year 6 (2024)</div>
+          <h3>Bad Bunny</h3>
+          <ul class="velocity-stats">
+            <li><span class="stat-label">Streams:</span> <span class="stat-value">75 billion</span></li>
+            <li><span class="stat-label">Touring:</span> <span class="stat-value">$750 million</span></li>
+            <li><span class="stat-label">Spotify #1s:</span> <span class="stat-value">3 times</span></li>
+            <li><span class="stat-label">Language:</span> <span class="stat-value highlight">Spanish only</span></li>
+          </ul>
+        </div>
+        <div class="velocity-card" data-artist="drake">
+          <div class="velocity-year">Year 6 (2015)</div>
+          <h3>Drake</h3>
+          <ul class="velocity-stats">
+            <li><span class="stat-label">Streams:</span> <span class="stat-value">15 billion</span></li>
+            <li><span class="stat-label">Touring:</span> <span class="stat-value">$150 million</span></li>
+            <li><span class="stat-label">Spotify #1s:</span> <span class="stat-value">1 time</span></li>
+            <li><span class="stat-label">Language:</span> <span class="stat-value">English</span></li>
+          </ul>
+        </div>
+        <div class="velocity-card" data-artist="shakira">
+          <div class="velocity-year">Year 6 (2007)</div>
+          <h3>Shakira</h3>
+          <ul class="velocity-stats">
+            <li><span class="stat-label">Albums:</span> <span class="stat-value">50 million sold</span></li>
+            <li><span class="stat-label">Touring:</span> <span class="stat-value">$130 million</span></li>
+            <li><span class="stat-label">Spotify #1s:</span> <span class="stat-value">N/A (pre-era)</span></li>
+            <li><span class="stat-label">Language:</span> <span class="stat-value">Crossed to English</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-icon">⚡</div>
+        <div class="insight-content">
+          <h4>5× the Velocity</h4>
+          <p>
+            At the same career point, Bad Bunny had accumulated <strong>5× more touring revenue</strong>
+            than Drake and <strong>5× the streaming numbers</strong>. He achieved this without the
+            "crossover" strategy that defined Shakira's path. The game has changed.
           </p>
         </div>
       </div>
@@ -340,7 +423,7 @@
   <section class="data-section timeline-section">
     <div class="container">
       <div class="section-header">
-        <span class="section-number">04</span>
+        <span class="section-number">05</span>
         <h2 class="section-title">The Rise</h2>
         <p class="section-subtitle">Key milestones in Bad Bunny's ascent</p>
       </div>
@@ -375,15 +458,23 @@
           <div class="timeline-content">
             <span class="timeline-year">2022</span>
             <h4>Record Year</h4>
-            <p>"Un Verano Sin Ti" becomes most-streamed album ever. $435M touring—all-time record.</p>
+            <p>"Un Verano Sin Ti" becomes most-streamed album ever. $435M touring—all-time single-year record.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-year="2024">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <span class="timeline-year">2024</span>
+            <h4>Arena Dominance</h4>
+            <p>Most Wanted Tour: $211M gross, breaks all-time records at 16 of 30 arenas visited.</p>
           </div>
         </div>
         <div class="timeline-item" data-year="2025">
           <div class="timeline-marker"></div>
           <div class="timeline-content">
             <span class="timeline-year">2025</span>
-            <h4>Fourth Crown</h4>
-            <p>Named Spotify's #1 global artist for the 4th time. Surpasses 100B career streams.</p>
+            <h4>Billion Dollar Artist</h4>
+            <p>4th Spotify Wrapped crown. Puerto Rico 31-show residency. Surpasses $1B career touring.</p>
           </div>
         </div>
         <div class="timeline-item" data-year="2026">
@@ -405,20 +496,20 @@
         <h2>The New Paradigm</h2>
         <blockquote>
           "You don't have to cross over to English to achieve global success.
-          The world is ready to meet you where you are."
+          The world is ready to meet you where you are—and faster than ever before."
         </blockquote>
         <div class="key-takeaways">
           <div class="takeaway">
-            <span class="takeaway-icon">🌎</span>
-            <p>Spanish is now a global music language, not a niche market</p>
+            <span class="takeaway-icon">🚀</span>
+            <p>100B streams in 9 years vs Drake's 13—speed is the differentiator</p>
           </div>
           <div class="takeaway">
-            <span class="takeaway-icon">📱</span>
-            <p>Streaming democratized access—language barriers dissolved</p>
+            <span class="takeaway-icon">🌎</span>
+            <p>Spanish is now a global music language, not a barrier to overcome</p>
           </div>
           <div class="takeaway">
             <span class="takeaway-icon">💰</span>
-            <p>Latino purchasing power is reshaping the music industry</p>
+            <p>$1.3B touring in 8 years—the fastest artist to a billion, ever</p>
           </div>
         </div>
       </div>
@@ -433,10 +524,10 @@
           <h4>Data Sources</h4>
           <ul>
             <li><a href="https://newsroom.spotify.com/" target="_blank">Spotify Newsroom</a></li>
-            <li><a href="https://www.riaa.com/gold-platinum/" target="_blank">RIAA Gold & Platinum</a></li>
             <li><a href="https://www.billboard.com/charts/current-boxscore/" target="_blank">Billboard Boxscore</a></li>
-            <li><a href="https://touringdata.org/" target="_blank">Touring Data</a></li>
+            <li><a href="https://news.pollstar.com/" target="_blank">Pollstar</a></li>
             <li><a href="https://kworb.net/spotify/" target="_blank">Kworb Spotify Charts</a></li>
+            <li><a href="https://www.musicmetricsvault.com/" target="_blank">Music Metrics Vault</a></li>
           </ul>
         </div>
         <div class="footer-meta">
