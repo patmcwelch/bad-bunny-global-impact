@@ -48,7 +48,34 @@ Key milestones 2016-2026 including Super Bowl
 
 ## Git History
 - `0bb8416` - Initial version (static comparisons)
-- Current - Revised version (velocity/trajectory focus)
+- `8eec025` - Revised version (velocity/trajectory focus)
+
+## Process Reflections
+
+Notes on working with an AI coding partner on data visualization projects.
+
+### What worked: front-loading the thinking
+Spending ~20 minutes before the first prompt—clarifying the thesis, identifying artist comparisons, framing the language angle—paid dividends. That upfront thinking yielded the Spanish-only vs. crossover framing that gave the first draft its coherence. The quality of the output is bounded by the quality of the prompt.
+
+### What became clear on first review: visualization is deeply layered
+The number of design decisions embedded in a visualization like this is easy to underestimate: choice of comparison artists, which indicators to use, how to sequence them narratively, color scheme, what the charts omit as much as what they include. Each choice carries an implicit argument. It's too much freedom to let the AI make all those decisions without my input, so I need to have a more fine-grained idea of what decisions are involved. That comes through experience.
+
+### A recurring risk: additive bias
+The second commit improved things, but also illustrates a gravitational pull toward addition. The model is inclined to add; as a coding novice, I'm inclined to let it. Feedback on a chart section tended to produce more chart content rather than replacement or removal. Parsimony requires active, deliberate pressure—it doesn't emerge naturally from the dynamic.
+
+### Path dependence
+Early decisions can quietly constrain later ones. Touring revenue was included in the first draft, but it never told the story cleanly—Bad Bunny's data was incomplete, Shakira's career span made comparison awkward. Rather than reconsidering the indicator, revision rounds layered on more touring data. The original choice calcified. The lesson: exploratory work—surveying possible indicators, testing different artist comparisons, assembling datasets—belongs *before* the first HTML file, not after.
+
+### A suggested workflow for future data viz projects
+1. **Explore first** — Build out candidate datasets and indicators before touching any markup
+2. **Articulate the thesis** — What is the single thing this visualization should prove?
+3. **Identify the minimum set of indicators** — What's the fewest charts that support the thesis?
+4. **Only then build** — With scope defined, implementation is much faster and more coherent
+
+### Open questions
+- Is it more economical to do exploration with Sonnet, rather than Claude?
+- Currently revising the STATUS.md doc manually, this is a bit of time that should be billed to the project as well
+- Are there "wireframes" that are less token intensive for the model to build for me to evaluate?
 
 ## Data Sources
 - **Spotify:** kworb.net, Spotify Newsroom, Wikipedia, Music Metrics Vault
