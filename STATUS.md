@@ -43,8 +43,8 @@ Key milestones 2016-2026 including Super Bowl
 - [x] Update touring data ($1.3B career total)
 - [x] Add Career Velocity comparison
 - [x] Initialize git repository
-- [ ] Create GitHub repo and push
-- [ ] Enable GitHub Pages
+- [x] Create GitHub repo and push
+- [x] Enable GitHub Pages (automated deploy via `.github/workflows/pages.yml`)
 
 ## Git History
 - `0bb8416` - Initial version (static comparisons)
